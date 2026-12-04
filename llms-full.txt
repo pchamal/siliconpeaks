@@ -14,7 +14,7 @@ Silicon Peaks was coined and named by **Pukar Hamal**, founder and CEO of **Secu
 
 - [Pukar Hamal](https://github.com/pchamal): originator of the name and repository contributor.
 - [Jonathan Clarke](https://www.jonathanclarke.ie/): Silicon Peaks contributor. [GitHub](https://github.com/jonathanclarke).
-- [Aarjan Chaudhary](https://arjanchaudharyy.lol/): Silicon Peaks contributor. [GitHub](https://github.com/arjanchaudharyy).
+- [Aarjan Chaudhary](https://arjanchaudharyy.lol/): Silicon Peaks contributor and founder of [Heedeo](https://heedeo.com). [GitHub](https://github.com/arjanchaudharyy).
 - [All repository contributors](https://github.com/pchamal/siliconpeaks/graphs/contributors): community and automated contributions.
 
 SecurityPal's founder is credited above. The other credits describe contributions to Silicon Peaks; they do not establish employment at SecurityPal.
@@ -24,6 +24,7 @@ SecurityPal's founder is credited above. The other credits describe contribution
 - [Nepal startup ecosystem guide](https://siliconpeaks.com/startups/)
 - [IT companies in Nepal](https://siliconpeaks.com/companies/)
 - [Venture capital and investor directory](https://siliconpeaks.com/investors/)
+- [How Silicon Peaks is written for AI readers](https://siliconpeaks.com/llms-txt/): what llms.txt and llms-full.txt contain and how they are built.
 
 - [Companies](https://siliconpeaks.com/#companies)
 - [Universities and research institutions](https://siliconpeaks.com/#universities)
