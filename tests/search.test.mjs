@@ -6,7 +6,7 @@ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const directoryCompanies=category=>JSON.parse(read('data/directory.json')).companies.filter(e=>e.category===category).length;
 test('sitemap pages have distinct search metadata, valid schema and crawlable internal links',()=>{
  const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
- assert.equal(urls.length,4);
+ assert.equal(urls.length,5);
  const titles=new Set(),descriptions=new Set();
  for(const url of urls){
   const route=new URL(url).pathname,html=read(route==='/'?'index.html':route.slice(1)+'index.html');
@@ -44,12 +44,12 @@ test('sitemap pages have distinct search metadata, valid schema and crawlable in
    }
    assert.ok(gzipSync(html).length<20000);assert.ok(!html.includes('/assets/site.js'));
   }
-  for(const [,target] of html.matchAll(/href="(\/(?:companies|startups|investors)\/?)"/g))assert.ok(urls.includes('https://siliconpeaks.com'+target),target);
+  for(const [,target] of html.matchAll(/href="(\/(?:companies|startups|investors|llms-txt)\/?)"/g))assert.ok(urls.includes('https://siliconpeaks.com'+target),target);
   for(const [,asset] of html.matchAll(/(?:src|href)="(\/(?:assets|logos)\/[^"]+)"/g))assert.ok(fs.existsSync(new URL('..'+asset,import.meta.url)),asset);
   assert.ok(!html.includes('{{'));
  }
  assert.ok(gzipSync(read('assets/search-pages.css')).length<5000);
- assert.deepEqual(urls,['https://siliconpeaks.com/','https://siliconpeaks.com/companies/','https://siliconpeaks.com/startups/','https://siliconpeaks.com/investors/']);
+ assert.deepEqual(urls,['https://siliconpeaks.com/','https://siliconpeaks.com/companies/','https://siliconpeaks.com/startups/','https://siliconpeaks.com/investors/','https://siliconpeaks.com/llms-txt/']);
  for(const file of ['src/template.html','robots.txt','sitemap.xml'])assert.ok(!/search_term_string|SearchAction/.test(read(file)),file);
  const wrangler=JSON.parse(read('wrangler.jsonc').replace(/^\s*\/\/.*$/gm,''));
  assert.equal(wrangler.name,'lively-moon-c53b');
